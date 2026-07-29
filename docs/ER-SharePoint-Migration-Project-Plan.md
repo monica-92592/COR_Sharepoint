@@ -1,350 +1,372 @@
 # Employee Relations Team SharePoint Migration Project Plan
 
-**Version:** 4.1  
+**Version:** 5.0 (Reconciled)  
 **Attributes:** Self-Managed | Low Budget | Findability-First  
-**Status:** Ready for SME review  
-**Supersedes:** v4.0 (adds WIP vs final lifecycle: HRA for finals; Case WIP replaces analyst personal folders)
+**Status:** Ready for SME / Director confirmation  
+**Supersedes:** v3.0–v4.1 and the separate structure-analysis recommendations (now absorbed here)
+
+This version reconciles: (1) the findability-first migration plan, (2) the SME “Overview of Main Structure” draft, and (3) current practice—**finals in HR Acuity; WIP in analyst personal shared-drive folders**.
 
 ---
 
 ## Context
 
-This plan reflects the ER team’s situation: documents exist on the shared drive but are hard to find. Previous organization attempts failed due to lack of governance. Director buy-in is in place. One person is building the site with guidance from three ER subject matter experts. **HR Acuity is the system of record for cases. SharePoint is the team’s document and resource hub.**
+Documents on the shared drive are hard to find. Prior organization attempts failed without governance. Director buy-in is in place. One person builds the site with three ER SMEs.
+
+**Systems of record**
+
+| Work type | System |
+|---|---|
+| Case record and **final** documents | **HR Acuity (HRA)** |
+| **Active WIP** drafts (letters, reports in progress) | **SharePoint Case WIP** (replaces personal shared-drive folders) |
+| Reusable team resources (policies, forms, templates, guides) | **SharePoint document hub** |
+
+The SME structure draft is treated as a **content map**, not a folder blueprint. SharePoint uses **shallow libraries + metadata + views**, not a deep clone of the shared drive.
 
 ---
 
 ## Principle
 
-Every decision in this plan—the site structure, the metadata, the Home page design, the governance model—is made in service of one goal:
-
 > **The team finds what they need in under 30 seconds, without asking anyone.**
 
-**Operating bias:** Migrate less. Tag better. Sunset the shared drive for migrated content. Keep the model small enough for one person to maintain.
+**Operating bias:** Migrate less. Tag better. Retire personal WIP folders. Sunset migrated shared-drive paths. Keep the model small enough for one person to maintain quarterly.
 
 ---
 
-## 1. The Problem This Migration Solves
+## 1. Problem this migration solves
 
-The ER team spends significant time searching for policies, forms, templates, and investigation guides because the shared drive has a disorganized folder structure.
+The team loses time hunting policies, forms, templates, and guides in a disorganized shared drive. Personal analyst folders hide active WIP from covers and handoffs.
 
-Previous efforts to organize the drive failed because there was no governance or assigned responsibility for maintenance. The drive became an unstructured dumping ground.
+SharePoint succeeds when:
 
-**SharePoint is not a folder clone.** Success means documents are findable in seconds through:
-
-- A Home page with direct links to high-frequency documents
-- Search that finds content inside documents, not only file names
-- Metadata for filtering by document type, status, or category without opening folders
-- A simple governance model one person can run quarterly
+- Home links open high-frequency systems and documents in seconds  
+- Search and metadata find content without deep folder browsing  
+- Active case drafts are shared by **Case #**, not trapped under a person’s name  
+- Finals remain authoritative in HRA (no second case archive)  
+- One person can run a 60–90 minute quarterly governance pass  
 
 ---
 
-## 2. What Lives Where: SharePoint vs. HR Acuity
+## 2. What lives where
 
-**The rule:** HR Acuity owns the **case record and final documents**. SharePoint owns **team resources** and (if adopted) a **controlled work-in-progress (WIP)** area—not a second case system of record.
+### 2.1 Lifecycle (authoritative)
 
-### 2.0 Current reality (why WIP matters)
+```text
+WIP draft (Case WIP by Case #)
+        → review
+        → Final filed in HR Acuity
+        → Case WIP cleared (short retention, then delete)
+```
 
-Today the team’s pattern is:
-
-| Stage | Where it lives today | Problem |
+| Stage | Today | Target |
 |---|---|---|
-| **Work in progress** | Analyst’s **individual folder** on the shared drive | Invisible to covers/handoffs; inconsistent naming; becomes a personal dump; hard to find; no shared governance |
-| **Final / filed** | **HR Acuity** | Correct system of record for the case |
+| Work in progress | Analyst **individual** shared-drive folder | SharePoint **Case WIP** by Case # |
+| Final / filed | **HR Acuity** | **HR Acuity** (unchanged) |
+| Team resources | Scattered on shared drive | SharePoint hub libraries |
 
-SharePoint migration must **replace personal WIP folders with a team-visible, permissioned WIP pattern**—without turning SharePoint into a permanent case archive that competes with HRA.
+### 2.2 Decision table
 
-**Lifecycle:** Draft/WIP → (review) → **Final uploaded to HR Acuity** → WIP cleaned up or marked Closed/Purged per retention rule.
-
-### 2.1 Decision table
-
-| Content | System | Why |
+| Content | System | Notes |
 |---|---|---|
-| Case record, notes, and **final** investigation documents | HR Acuity | Case system of record |
-| **WIP** drafts for an active case (letters, reports in progress) | SharePoint **Case WIP** library (restricted) *or* remain on shared drive until WIP library exists | Team coverage without a second SoR; not individual folders |
-| Blank templates and guides used *during* cases | SharePoint (Forms & Templates / Guides) | Reusable team resources |
-| How-to / process aids for using HR Acuity | SharePoint | Process documentation |
-| Current policies, forms, templates, investigation guides | SharePoint | Document and resource hub |
-| Superseded policies kept for reference | SharePoint Archive (not Home) | Reference only; not active |
-| Personal working files unrelated to active case WIP | Do not migrate | Noise; recreate dump |
-| Org-wide HR resources owned by another team | Link out or leave with owner | Avoid dual masters |
-| Closed-case file packs kept “just in case” after HRA filing | **Not** SharePoint long-term | Dual master; retention risk—HRA is authoritative |
+| Case record, notes, **final** docs | HRA | System of record |
+| Active case **WIP** drafts | Case WIP library | By Case #; team-visible for coverage |
+| Blank forms, templates, letterheads | Forms & Templates | No case PII |
+| Guides / SOPs / case-type how-tos | Guides & SOPs | Reusable only; no real case examples with PII |
+| Policies & procedures | Policies | Tag by topic/status |
+| Org charts, POC directories, law updates, articles | Team Ops & Reference | Prefer pages/lists over deep folders |
+| Reusable training decks / materials | Team Ops & Reference (Category = Training) | Rosters: confirm sensitivity before storing |
+| Metrics & reports | Wave 2+ if owned | Or link out if owned elsewhere |
+| Attorney / CPRA / assignment **tracking** | List or existing tool + SOP/templates | Not a growing document dump per request |
+| Employee personnel files (hire, leave, corrective action, etc.) | **Out of scope** for this hub | Separate restricted site only if leadership mandates |
+| Historical personal-folder clutter | Do not migrate wholesale | Active WIP only; one-time cleanup for true finals → HRA |
+| “HRA attachments not in HRA” backlog | One-time cleanup | Upload finals to HRA; do not Archive-dump into SharePoint |
 
-### 2.2 Case WIP rules (if SharePoint hosts WIP)
+### 2.3 Case WIP rules
 
-If leadership approves a Case WIP library (recommended over individual shared-drive folders):
+1. **Purpose:** Staging only—until the final is in HRA  
+2. **Structure:** One folder/document set **per Case #**—never per analyst name  
+3. **Permissions:** ER investigators/managers; external sharing **off**  
+4. **WIP metadata:** Case Number; Owner/Investigator; WIP Status (`Active` / `Ready for HRA` / `Closed – clear`)  
+5. **Keys:** Prefer Case #; avoid party-name dossier metadata unless legally required  
+6. **Exit rule:** After HRA filing, clear WIP within **30–90 days** (Director confirms number)  
+7. **Home:** Link to HRA + “Active WIP” view—not a party-file case dashboard  
+8. **Migration:** Active cases only—no lift-and-shift of every historical personal folder  
 
-1. **Purpose:** Active drafts only—staging until the final is filed in HR Acuity  
-2. **Structure:** One folder (or document set) **per Case #**—not per analyst name  
-3. **Permissions:** ER team (or investigator + manager) only; external sharing **off**  
-4. **Required WIP metadata (minimal):** Case Number, Owner/Investigator, Case Status (Active / Ready for HRA / Closed-WIP clear)  
-5. **Party names:** Prefer Case # as the key; avoid building a searchable employee dossier in metadata if Case # + HRA is enough  
-6. **Exit rule:** When the final is in HRA, mark WIP Closed and **delete or short-retain** drafts per agreed retention (e.g., 30–90 days)—do not keep forever  
-7. **Home:** Link to HRA for “my cases”; optional link to “Active WIP” view—Home is not a case dashboard of party files  
-8. **Do not** migrate historical individual-folder clutter wholesale; triage active cases only
+### 2.4 Never treat SharePoint as
 
-### 2.3 Never treat SharePoint as
-
-- The long-term home for **final** case documents (that is HRA)
-- A dump of every historical analyst folder
-- A personnel file system (employee files, leave, etc.)
-- A place for guest/anonymous sharing of case WIP
-
-If unsure: **finals → HRA; reusable tools → SharePoint hub; active drafts → Case WIP (team), not personal folders.**
+- Long-term home for **final** case documents  
+- A dump of every historical analyst folder  
+- A personnel records system inside the open hub  
+- A place for guest/anonymous sharing of case WIP  
 
 ---
 
-## 3. Success Metrics and Definition of Done
+## 3. Success metrics and Definition of Done
 
-### 3.1 Success metrics
+### 3.1 Metrics
 
 | Metric | Target | How measured |
 |---|---|---|
-| Time-to-document | Median under 30 seconds on a fixed set of 10 common retrieval tasks | Timed walkthrough with 2–3 team members at go-live and again after first quarterly review |
-| Ask rate | Decline vs. pre-migration baseline | Count of “where is X?” pings to SMEs/builder per month |
-| Metadata completeness | ≥ 95% of **active** items have all required fields | Library view / export of required columns |
-| Home-page usefulness | Top pinned links drive a large share of opens in months 1–3 | Site usage / file open patterns (light touch) |
-| Governance adherence | Quarterly checklist completed on schedule | Checklist dated and filed; count of docs archived or updated |
+| Time-to-document (hub) | Median &lt; 30 seconds on 10 common tasks | Timed walkthrough at go-live and after first quarterly review |
+| Ask rate | Decline vs. baseline | “Where is X?” pings / month |
+| Hub metadata completeness | ≥ 95% of Current items | Required columns |
+| Case WIP adoption | Active cases use Case # WIP—not personal folders | Spot check + SME attestation |
+| WIP exit hygiene | Closed WIP past retention cleared | Quarterly WIP exit check |
+| Governance adherence | Quarterly checklist on schedule | Dated checklist on file |
 
 ### 3.2 Definition of Done — MVP go-live
 
-MVP is done when all of the following are true:
-
-1. Site skeleton exists with agreed libraries, permissions, and required metadata columns
-2. Home page is live with **8–12** pinned high-frequency links, grouped by task
-3. Curated Day-1 corpus (target **50–100** active docs) is migrated, tagged, and searchable
-4. Search returns the Home-linked documents by title and (where applicable) in-document text
-5. Governance one-pager is published (RACI, intake rule, quarterly checklist)
-6. Migrated shared-drive folders for Wave MVP content are set **read-only**
-7. SMEs have signed off on the Day-1 corpus and Home links
-
----
-
-## 4. Content Inventory and Triage
-
-Do **not** lift-and-shift the shared drive. Triage before upload.
-
-### 4.1 Triage categories
-
-| Category | Action | Criteria |
-|---|---|---|
-| **Keep (active)** | Migrate to SharePoint with required metadata | Current policies, forms, templates, guides in active use |
-| **Archive** | Migrate to Archive status/library; not on Home | Superseded but still needed for reference |
-| **Do not migrate** | Leave behind or delete per team policy | Drafts, duplicates, personal working files, case artifacts, obsolete clutter |
-
-### 4.2 Inventory steps (before Wave 1)
-
-1. Export or walk shared-drive tree with SMEs (time-boxed)
-2. Identify the **top high-frequency documents** for Home (8–12)
-3. Build the curated Day-1 list (50–100 Keep items)
-4. Flag Archive candidates and Do-not-migrate piles
-5. SME sign-off on the Keep list before upload
-
-**Bias:** If a document has no clear owner and no clear audience, it does not migrate.
+1. Hub libraries live with permissions and required metadata  
+2. **Case WIP** live with Case # structure, WIP metadata, and published exit rule  
+3. Home live: system quick links + top docs (**8–12** pins total) + links to HRA and Active WIP  
+4. Day-1 hub corpus (**50–100** Current docs) migrated, tagged, searchable  
+5. Active WIP migrated for **in-flight cases only** (SME-agreed list)  
+6. Governance one-pager published (RACI, intake, quarterly checklist, WIP exit)  
+7. Migrated shared-drive hub paths + retired personal WIP folders for cutover cases set **read-only**  
+8. SME sign-off on Day-1 corpus, Home pins, and WIP rules  
 
 ---
 
-## 5. Information Architecture and Metadata
+## 4. Content inventory and triage
 
-Design metadata and libraries **before** recreating folders. Prefer shallow structure and views over deep trees.
+Do **not** lift-and-shift the shared drive.
 
-### 5.1 Libraries (by use, not by year or org chart)
-
-| Library | Purpose |
+| Bucket | Action |
 |---|---|
-| **Policies** | Current (and archived) policy documents |
-| **Forms & Templates** | Blank forms and reusable templates |
-| **Investigation Guides** | How-to guides and investigation resources (no case PII) |
-| **Team Ops** | Team processes, onboarding aids, SharePoint/Acuity how-tos |
-| **Case WIP** (restricted; optional but recommended) | Active-case drafts only; keyed by Case #; cleared after finals are in HRA |
-| **Archive** (optional separate library *or* Status = Archived views) | Superseded *team resource* material—not closed case packs |
+| **Hub – Keep (Current)** | Migrate to Policies / Forms & Templates / Guides / Team Ops with hub metadata |
+| **Hub – Archive** | Status = Archived (same libraries); not on Home |
+| **Case WIP – Active** | Move in-flight drafts into Case # folders |
+| **Finals stranded on drive** | Upload to HRA (cleanup project)—not SharePoint Archive |
+| **Do not migrate** | Duplicates, personal clutter, obsolete drafts, closed packs already in HRA |
 
-Folders inside libraries are allowed only when they reduce noise; they are not the primary navigation model.
+**Inventory steps**
 
-### 5.2 Required metadata (keep tiny)
+1. Time-boxed shared-drive walk with SMEs  
+2. Pick Home pins (systems + docs ≤ 12)  
+3. Build Day-1 hub Keep list (50–100)  
+4. Build **active Case #** WIP list (current caseload only)  
+5. Flag stranded finals for HRA upload queue  
+6. SME sign-off before upload  
 
-| Field | Type | Values / notes | Required |
-|---|---|---|---|
-| **Document Type** | Choice | Policy, Form, Template, Guide, Process, Other | Yes |
-| **Category** | Choice | Controlled list owned by SMEs (no free text) | Yes |
-| **Status** | Choice | Draft, Current, Archived | Yes |
-| **Owner** | Person or text | Named content owner (SME or role) | Yes |
-| **Review Date** | Date | Next review; drives “Needs review” view | Yes for Current |
-
-Optional later (only if clearly needed): Audience, Related Process.
-
-### 5.3 Standard views
-
-- Current only (Status = Current)
-- By Category
-- Forms & Templates A–Z
-- Needs review (Review Date ≤ today or next 30 days)
-- Archived
-
-### 5.4 Search
-
-- Confirm site search returns Day-1 and Home-linked documents
-- Add promoted results / bookmarks for the Home high-frequency set where available
-- Prefer clear titles and metadata over relying on folder path
+**Bias:** No clear owner and no clear audience → does not migrate.
 
 ---
 
-## 6. Home Page Design
+## 5. Information architecture (reconciled)
 
-Home is a **findability surface**, not a newsletter or dashboard.
+SME draft sections map to **libraries and metadata**, not deep folder trees.
 
-### 6.1 Rules
+### 5.1 Target libraries
 
-- Cap pinned links at **8–12**; review every quarter
-- Group by **task**, not folder name (examples: Start an investigation, Policies, Forms, Team processes)
-- One short sentence of orientation if needed; no competing promo blocks, stats, or secondary marketing content
-- Every Home link points to a Current document with complete metadata
+| Library | From SME draft (approx.) | Purpose |
+|---|---|---|
+| **Home (page)** | §1 Start Here | Quick links, FAQ, top docs; link HRA + Active WIP |
+| **Forms & Templates** | §4.1–4.4 | Forms, templates, letterheads, attachment packs |
+| **Guides & SOPs** | §4.5 (+ reusable training SOPs) | How-tos by Category (views, not nested trees) |
+| **Policies** | Policies & procedures | Current/archived via Status |
+| **Team Ops & Reference** | Org info, directories/POCs, reference materials, reusable training | Shallow; Category filters |
+| **Case WIP** (restricted) | §2.1 ER Case Work | Active drafts by Case # only |
+| **Metrics & Reports** | §7 | **Wave 2+** if owned; else link out |
 
-### 6.2 Maintenance
+**Out of this hub:** SME §3 Personnel Records (separate site only if mandated).
 
-Broken or unused pins are removed or replaced at the quarterly review. New pins require SME agreement and displace something else if at the cap.
+**Not document libraries by default:** Attorney requests, CPRA/subpoenas, case assignment/rotations → **list or other tool** + templates/SOPs in the hub.
+
+### 5.2 Flattening rule
+
+Example — do **not** build: Guides → ER/INV → SOPs → by case type folders.
+
+Do build: one **Guides & SOPs** library + `Document Type` + `Category` + views (**By Category**, **Current only**).
+
+### 5.3 Archive rule
+
+Do **not** mirror a second full tree. Use **Status = Archived** and Archive views. Closed case packs do not live in Archive—they live in HRA or are disposed.
+
+### 5.4 Hub metadata (required)
+
+| Field | Values / notes |
+|---|---|
+| **Document Type** | Policy, Form, Template, Guide, Process, Other |
+| **Category** | Controlled list (≤ ~15 for MVP); SME-owned |
+| **Status** | Draft, Current, Archived |
+| **Owner** | Person or role |
+| **Review Date** | Required when Status = Current |
+
+**Category starter list (trim with SMEs):**  
+At-Will Release; EEOC/DIR; PR/RTFC/C35; Arbitration/Settlement; CPRA/Subpoena; Attorney Request; Training; Policy; Org/Reference; Metrics; Disciplinary Process; Attendance; DMV; I-9; General.
+
+**Not on the hub site-wide:** Case Number, party names, investigator-as-case-field, “View Restrictions” as fake security.
+
+### 5.5 Case WIP metadata (separate library)
+
+| Field | Values |
+|---|---|
+| Case Number | Text/choice as used in HRA |
+| Owner / Investigator | Person |
+| WIP Status | Active / Ready for HRA / Closed – clear |
+
+### 5.6 Standard views
+
+**Hub:** Current only; By Category; Forms A–Z; Needs review; Archived  
+**Case WIP:** Active; By Investigator; Ready for HRA; Closed – clear (for exit pass)
+
+### 5.7 Search
+
+Validate Day-1 and Home-linked docs; promoted results for top pins where available.
 
 ---
 
-## 7. Permissions and Sharing
+## 6. Home page
 
-ER content is higher stakes than a generic team site.
+Home is a **findability surface**, not a newsletter or case dashboard.
+
+| Include | Exclude |
+|---|---|
+| System quick links (HRA, Legacy ERDB, PeopleSoft, W/C Claims, etc.) | “My Active Cases” as SharePoint content |
+| Link to **Active WIP** view | Stats, promos, dense secondary content |
+| Top Current templates/guides/policies | Deep folder navigation |
+| Optional FAQ pin | Party-name case listings |
+
+**Cap: 8–12 pins total** (systems + docs). Review quarterly; new pins displace old ones at the cap.
+
+---
+
+## 7. Permissions and sharing
 
 | Rule | Default |
 |---|---|
-| Site membership | ER team (and approved HR partners only) |
+| Hub membership | ER team (+ approved HR partners) |
+| Case WIP | Investigators/managers as agreed; tighter if required |
 | External sharing | **Off** |
 | Guest / anonymous links | **Not allowed** |
-| Restricted libraries | Only if SMEs identify a true need; otherwise keep one permission model |
-| Case material | Finals in HRA; active drafts only in Case WIP (not personal folders) |
+| Personnel content | Not in this hub |
+| Security model | Real library/site permissions—not a “View Restrictions” column |
 
-Permissions changes go through the Builder (or Backup Owner); content owners do not invent ad-hoc sharing.
+Permission changes go through Builder or Backup Owner.
 
 ---
 
-## 8. Delivery Phases
-
-One builder + low budget ⇒ thin MVP, then waves. No big-bang full-drive migration.
+## 8. Delivery phases
 
 ### Phase 0 — Foundations
 
-- Confirm Acuity vs SharePoint decision table with Director + SMEs
-- Finalize library list, metadata choices, and Category vocabulary
-- Stand up site, columns, views, permissions
-- Publish governance one-pager draft
+- Confirm this reconciled decision table (HRA finals / Case WIP / hub)  
+- Confirm WIP retention window (30–90 days)  
+- Confirm personnel out of scope (or separate project)  
+- Finalize libraries, Category list, hub + WIP columns  
+- Stand up site, views, permissions  
+- Publish governance one-pager  
 
 ### Phase 1 — MVP
 
-- Triage and migrate Day-1 corpus (50–100 docs)
-- Build Home (8–12 pins)
-- Validate search and timed retrieval sample
-- Set migrated shared-drive paths read-only
-- SME sign-off → **MVP go-live**
+- Migrate Day-1 hub corpus (50–100)  
+- Stand up Case WIP; migrate **active** case drafts only  
+- Build Home (quick links + pins + HRA + Active WIP)  
+- Validate search + timed retrieval  
+- Read-only cutover for migrated hub paths and cutover personal WIP folders  
+- SME sign-off → **MVP go-live**  
 
-### Phase 2 — Migration waves
+### Phase 2 — Waves
 
-- Wave by library/category (e.g., Policies → Forms & Templates → Guides → Team Ops)
-- Each wave: triage → migrate → tag → SME sign-off → shared-drive read-only for that slice
-- Size waves to SME bandwidth
+- Reference materials, directories/POCs, reusable training  
+- Metrics & reports if owned  
+- Attorney/CPRA/assignment **lists** (if needed) + related templates  
+- One-time **stranded finals → HRA** cleanup (not SharePoint Archive)  
+- Each wave: triage → migrate → tag → sign-off → shared-drive read-only  
 
 ### Phase 3 — Stabilize
 
-- Complete shared-drive sunset for migrated areas (Section 9)
-- Run first quarterly governance checklist
-- Adjust Home pins and Category list based on real usage
-- Capture lessons; freeze “nice to have” unless it serves the 30-second principle
+- Finish shared-drive sunset for migrated areas  
+- First quarterly review (hub Needs review + WIP exit)  
+- Adjust Home pins and Category list from real usage  
+- Freeze nice-to-haves that do not serve the 30-second principle  
 
 ---
 
-## 9. Shared-Drive Sunset
+## 9. Shared-drive sunset
 
-If the shared drive remains fully writable, findability gains will erode.
-
-1. **Announce** cutover dates per wave (what moves, when write access ends)
-2. **Read-only** migrated folders immediately after that wave’s SharePoint sign-off
-3. **Overlap** 30–60 days with SharePoint Home as the default entry point
-4. **Remove write access** (and eventually retire paths) so there are not two editable masters
-5. Leave a short pointer file in the old location: “This content lives on the ER SharePoint Home”
-
-Out of scope for editable dual-run: anything already marked Current in SharePoint.
+1. Announce cutover dates per wave  
+2. Migrated hub paths → **read-only** after sign-off  
+3. Personal WIP folders for cutover analysts/cases → **read-only**, then retire  
+4. 30–60 day overlap with SharePoint Home as default entry  
+5. Pointer file: “Team resources and Case WIP live on ER SharePoint; finals in HRA”  
+6. No dual editable masters for Current hub docs or active WIP  
 
 ---
 
 ## 10. Governance
-
-Governance exists so the site does not become the next dumping ground.
 
 ### 10.1 RACI
 
 | Activity | Builder | Backup Owner | SME content owners | Director |
 |---|---|---|---|---|
 | Site structure, views, permissions | A/R | R (coverage) | C | I |
-| Metadata vocabulary (Category list) | R | C | A/R | I |
-| Document accuracy & Review Date | C | C | A/R | I |
+| Category vocabulary | R | C | A/R | I |
+| Hub doc accuracy & Review Date | C | C | A/R | I |
+| Case WIP hygiene / exit rule | R | R (coverage) | A/C (own cases) | A (retention policy) |
 | Home pin list | R | C | A/C | I |
 | Exceptions / priority conflicts | C | C | C | A |
-| Quarterly checklist execution | A/R | R (coverage) | C | I |
+| Quarterly checklist | A/R | R (coverage) | C | I |
 
-**R** = Responsible, **A** = Accountable, **C** = Consulted, **I** = Informed.
+**Backup Owner:** Name at kickoff.
 
-**Backup Owner:** Name a coverage person so vacation or turnover does not stall the site. *(Fill name at kickoff.)*
+### 10.2 Hub intake rule
 
-### 10.2 Intake rule
+No hub item in Current views or on Home without: Owner, Document Type, Status, Category, Review Date (if Current).
 
-No new document appears in team Current views or on Home unless it has:
+### 10.3 Case WIP intake rule
 
-- Owner  
-- Document Type  
-- Status  
-- Category  
-- Review Date (if Status = Current)
+No new WIP folder without Case Number + Owner + WIP Status = Active.
 
-Incomplete items stay Draft or are rejected until complete.
+### 10.4 Quarterly checklist (60–90 minutes)
 
-### 10.3 Quarterly checklist (60–90 minutes)
+1. Hub **Needs review** view—update, archive, or reassign  
+2. Spot-check hub metadata (≥ 95% Current)  
+3. Fix Home pins (stay within 8–12)  
+4. Boundary check: finals in HRA; Case WIP = active drafts only  
+5. **WIP exit pass:** clear Closed items past retention  
+6. Confirm migrated shared-drive paths remain read-only  
+7. Note ask-rate themes; fix findability gaps  
+8. Date and file checklist  
 
-1. Open **Needs review** view; update, archive, or reassign owners
-2. Spot-check metadata completeness on active libraries (target ≥ 95%)
-3. Fix or replace broken / unused Home pins (stay within 8–12)
-4. Confirm Acuity vs SharePoint boundary: finals in HRA; Case WIP holds Active drafts only (no long-term closed case packs)
-5. Run Case WIP exit check: Closed/Ready-for-HRA items past retention window deleted or cleared
-6. Confirm migrated shared-drive paths remain read-only (including retired personal WIP folders)
-7. Note ask-rate themes (“where is X?”) and fix findability gaps
-8. Date and file the completed checklist
+*(Operational copy: [Quarterly-Governance-Checklist.md](Quarterly-Governance-Checklist.md))*
 
 ---
 
-## 11. Risks, Assumptions, and Out of Scope
+## 11. Risks, assumptions, out of scope
 
-### 11.1 Risks and mitigations
+### 11.1 Risks
 
 | Risk | Mitigation |
 |---|---|
-| Single-builder bottleneck | Named Backup Owner; checklist and IA documented in this repo |
-| SME bandwidth delays waves | Small waves; Day-1 corpus capped; no big bang |
-| Metadata quality decays | Intake rule; quarterly Needs review view |
-| Shared drive stays writable | Sunset path with read-only cutovers per wave |
-| Sensitive case content lands in SharePoint | Decision table + never-store list; quarterly boundary check |
-| Overbuilding Home / libraries | Cap pins; tiny required field set; principle filter |
+| Personal folders persist beside Case WIP | Read-only cutover + WIP adoption metric |
+| WIP becomes permanent case archive | Exit rule + quarterly clear pass |
+| SME draft rebuilt as deep folders | This reconciled IA; views over nests |
+| Personnel PII in open hub | Out of scope; separate site if mandated |
+| Stranded HRA attachments dumped into Archive | One-time HRA upload queue |
+| Single-builder bottleneck | Backup Owner; documented checklist |
+| Metadata decay | Intake rules; Needs review view |
 
 ### 11.2 Assumptions
 
-- Director sponsorship remains in place
-- ER team will use SharePoint as the default for team resources after MVP
-- HR Acuity remains system of record for cases
-- Tenant allows standard SharePoint team site features needed for metadata and search
+- Director sponsorship continues  
+- HRA remains SoR for finals  
+- Team will use Case WIP for new active drafts after MVP  
+- Standard SharePoint team site features available  
 
 ### 11.3 Out of scope
 
-- Rebuilding HR Acuity workflows or case storage
-- Full historical migration of every shared-drive file
-- Custom SPFx development or paid migration tooling (unless later approved)
-- Org-wide intranet redesign beyond the ER team hub
+- Rebuilding HRA workflows  
+- Full historical shared-drive / personal-folder migration  
+- Personnel records hub (SME §3) inside this site  
+- Custom SPFx / paid migration tools (unless later approved)  
+- Org-wide intranet redesign  
 
 ---
 
-## 12. Roles and Kickoff Checklist
+## 12. Roles and kickoff checklist
 
-### 12.1 Roles (fill at kickoff)
+### 12.1 Roles
 
 | Role | Name |
 |---|---|
@@ -357,13 +379,33 @@ Incomplete items stay Draft or are rejected until complete.
 
 ### 12.2 Kickoff checklist
 
-- [ ] Confirm principle and success metrics with Director + SMEs
-- [ ] Approve Acuity vs SharePoint decision table
-- [ ] Approve library list and required metadata / Category values
-- [ ] Name Backup Owner
-- [ ] Schedule inventory workshop (time-boxed)
-- [ ] Draft Home pin candidates (8–12)
-- [ ] Set target MVP date and Wave 1 category
+- [ ] Approve reconciled model: **HRA = finals; Case WIP = active drafts; hub = team resources**  
+- [ ] Approve WIP retention window (30 / 60 / 90 days)  
+- [ ] Confirm personnel records **out of scope** for this hub  
+- [ ] Approve library list and flattened IA (no deep SME folder clone)  
+- [ ] Approve hub metadata + Category starter list (trimmed)  
+- [ ] Approve Case WIP metadata and Case # structure  
+- [ ] Name Backup Owner  
+- [ ] Schedule inventory workshop (hub Keep list + active Case # list)  
+- [ ] Draft Home pins (systems + docs ≤ 12)  
+- [ ] Set MVP date  
+
+---
+
+## 13. How the SME structure draft was reconciled
+
+| SME draft area | Disposition in v5.0 |
+|---|---|
+| §1 Start Here / quick links / FAQ | Home page |
+| §1 My Active Cases | **HRA link** (+ Active WIP view)—not a SharePoint case system |
+| §2.1 ER Case Work by Case # | **Case WIP** with exit rules |
+| §2.2–2.6 Work folders (arb, training, attorney, CPRA, assignments) | Templates/SOPs in hub; trackers as **lists/tools**; reusable training in Team Ops |
+| §3 Personnel Records | **Out of scope** (separate restricted site only if mandated) |
+| §4 Tools & Templates / Guides | Forms & Templates + Guides & SOPs (flattened) |
+| Org / directories / policies / reference / metrics | Policies + Team Ops & Reference; Metrics Wave 2+ |
+| §8 Archive mirroring 1–7 + HRA attachment dump | **Status = Archived** for hub docs; HRA cleanup for stranded finals |
+
+Detail memo (historical): [Proposed-Structure-Analysis.md](Proposed-Structure-Analysis.md). **This plan is authoritative** if anything conflicts.
 
 ---
 
@@ -371,8 +413,9 @@ Incomplete items stay Draft or are rejected until complete.
 
 | Version | Date | Summary |
 |---|---|---|
-| 3.0 | — | Prior plan: problem, principle, Acuity vs SharePoint framing |
-| 4.0 | 2026-07-28 | Full rewrite: metrics/DoD, triage, edge cases, IA/metadata, Home rules, permissions, phased delivery, shared-drive sunset, governance RACI/intake/checklist, risks |
-| 4.1 | 2026-07-29 | Clarifies WIP vs final: finals in HRA; active drafts leave analyst personal folders for a restricted Case WIP library with exit/cleanup rules |
+| 3.0 | — | Problem, principle, early Acuity framing |
+| 4.0 | 2026-07-28 | Metrics, triage, IA, governance, sunset |
+| 4.1 | 2026-07-29 | WIP vs finals clarification |
+| 5.0 | 2026-07-29 | **Reconciled** plan: SME structure map absorbed; Case WIP + hub IA locked; personnel out of scope; phases/DoD/Home/metadata aligned |
 
-**Change rule:** Changes that weaken the 30-second principle, expand required metadata beyond a small set, or reopen writable dual masters on the shared drive require Director acknowledgment.
+**Change rule:** Changes that weaken the 30-second principle, expand hub metadata beyond the small set, reopen writable dual masters, or keep closed case packs permanently in SharePoint require Director acknowledgment.

@@ -1,8 +1,10 @@
-# Analysis: Proposed SharePoint Structure vs. Project Plan v4.0
+# Analysis: Proposed SharePoint Structure vs. Project Plan
 
 **Date:** 2026-07-29  
-**Sources:** SME draft “Overview of Main Structure” (photos) vs. [ER-SharePoint-Migration-Project-Plan.md](ER-SharePoint-Migration-Project-Plan.md) v4.0  
-**Purpose:** Recommendations for reconciling the proposed IA with findability-first, self-managed, low-budget constraints
+**Status:** Historical — recommendations **absorbed into [project plan v5.0](ER-SharePoint-Migration-Project-Plan.md)**  
+**Sources:** SME draft “Overview of Main Structure” vs. earlier plan versions  
+
+> Prefer the v5.0 plan for decisions. This memo remains for background on how the SME draft was interpreted.
 
 ---
 

@@ -6,14 +6,17 @@ Project workspace for the **Employee Relations Team SharePoint Migration**.
 
 | Document | Description |
 |---|---|
-| [Project plan (Markdown)](docs/ER-SharePoint-Migration-Project-Plan.md) · [Word](docs/ER-SharePoint-Migration-Project-Plan.docx) | Full project plan (v4.0): findability-first migration from shared drive to SharePoint |
-| [Quarterly checklist (Markdown)](docs/Quarterly-Governance-Checklist.md) · [Word](docs/Quarterly-Governance-Checklist.docx) | Printable checklist for the 60–90 minute quarterly review |
+| [Project plan v5.0 (Markdown)](docs/ER-SharePoint-Migration-Project-Plan.md) · [Word](docs/ER-SharePoint-Migration-Project-Plan.docx) | **Authoritative** reconciled plan: hub + Case WIP + HRA finals |
+| [Quarterly checklist (Markdown)](docs/Quarterly-Governance-Checklist.md) · [Word](docs/Quarterly-Governance-Checklist.docx) | 60–90 minute quarterly review (hub + WIP exit) |
+| [Structure analysis (Markdown)](docs/Proposed-Structure-Analysis.md) · [Word](docs/Proposed-Structure-Analysis.docx) | Historical SME-draft analysis (superseded by plan v5.0) |
 
-## Guiding rule
+## Guiding rules
 
-HR Acuity owns cases. SharePoint owns documents.  
-Goal: the team finds what they need in under 30 seconds, without asking anyone.
+- **HRA** = case record and final documents  
+- **Case WIP** = active drafts by Case # (replaces personal shared-drive folders)  
+- **SharePoint hub** = policies, forms, templates, guides, team reference  
+- Goal: find what you need in under 30 seconds, without asking anyone  
 
 ## Remote
 
-Intended GitHub remote: https://github.com/monica-92592/COR_Sharepoint.git
+https://github.com/monica-92592/COR_Sharepoint
